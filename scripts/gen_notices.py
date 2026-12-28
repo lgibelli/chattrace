@@ -2,7 +2,9 @@
 """Regenerate the crate sections of THIRD_PARTY_NOTICES.md and THIRD_PARTY_LICENSES.txt.
 
 Walks the normal (non-dev, non-build) dependency closure of the shipped
-binaries for all platforms, using `cargo metadata`. Run from the repo root:
+binaries for all platforms, using `cargo metadata`. Every release build runs it, so
+what ships is current; the committed copy may be a few updates behind. Run from the
+repo root:
 
     python3 scripts/gen_notices.py
 """
@@ -41,7 +43,7 @@ body = (
     "a given build links a subset). Full license texts: `THIRD_PARTY_LICENSES.txt`.\n\n"
     + "\n".join(rows) + "\n"
 )
-open(path, "w", encoding="utf-8").write(head + body)
+open(path, "w", encoding="utf-8", newline="\n").write(head + body)
 
 out = ["ChatTrace Forensic third-party license texts", "=" * 44, ""]
 # Assets bundled in the binaries (not crates)
@@ -80,5 +82,5 @@ out += ["=" * 78, "Canonical license texts", "=" * 78, "", "[Apache License 2.0]
         "SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF "
         "CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN "
         "THE SOFTWARE.", ""]
-open("THIRD_PARTY_LICENSES.txt", "w", encoding="utf-8").write("\n".join(out))
+open("THIRD_PARTY_LICENSES.txt", "w", encoding="utf-8", newline="\n").write("\n".join(out))
 print(f"{len(crates)} crates; {len(missing)} without license files: {', '.join(missing)}", file=sys.stderr)

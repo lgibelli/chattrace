@@ -36,7 +36,8 @@ updates.
 `scripts/release.sh` builds the same files locally into `dist/`: the macOS app via
 `scripts/build-macos.sh` (signed and notarized if `scripts/release.env` is filled in), and
 Windows via `cargo xwin`. It uploads nothing. Icons are regenerated with `scripts/make_icons.sh`,
-and the third-party notices with `python3 scripts/gen_notices.py`.
+and the third-party notices by every release build (`scripts/gen_notices.py`), so the committed
+copy can be a few dependency updates behind what ships.
 
 ## Sentry project settings
 

@@ -116,6 +116,8 @@ jobs:
           key: release-windows
           cache-bin: false
       - run: cargo build --release --locked --bin chattrace --bin chattrace-cli
+      - name: Third-party notices of this build
+        run: python scripts/gen_notices.py
       - name: Package
         shell: pwsh
         run: |
@@ -151,6 +153,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          python3 scripts/gen_notices.py
           mkdir -p stage dist
           cp target/release/chattrace target/release/chattrace-cli README.md LICENSE THIRD_PARTY_NOTICES.md THIRD_PARTY_LICENSES.txt stage/
           (cd stage && zip -qr -X "../dist/ChatTrace-Forensic-$V-linux-x86_64.zip" .)

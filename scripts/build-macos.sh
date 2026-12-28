@@ -31,7 +31,9 @@ for b in chattrace chattrace-cli; do
   lipo -create -output "$APP/Contents/MacOS/$b" target/aarch64-apple-darwin/release/$b target/x86_64-apple-darwin/release/$b
 done
 cp assets/ChatTrace.icns "$APP/Contents/Resources/ChatTrace.icns"
-# License texts travel inside the signed bundle (DMG and updater zip alike).
+# License texts travel inside the signed bundle (DMG and updater zip alike),
+# for the versions of this build.
+python3 scripts/gen_notices.py
 cp LICENSE THIRD_PARTY_NOTICES.md THIRD_PARTY_LICENSES.txt "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
