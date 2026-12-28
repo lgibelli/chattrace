@@ -31,8 +31,8 @@ anyhow = "1.0.104"
 chrono = "0.4.45"
 clap = { version = "4.6.7", features = ["derive"] }
 csv = "1.4.0"
-eframe = "0.37.0"
-egui_extras = { version = "0.37.0", features = ["svg"] }
+eframe = "0.38.1"
+egui_extras = { version = "0.38.1", features = ["svg"] }
 hex = "0.4.3"
 iana-time-zone = "0.1.65"
 minisign-verify = "0.3.0"
@@ -48,7 +48,7 @@ zip = { version = "9.6.0", default-features = false, features = ["deflate"] }
 libc = "0.2"
 
 [dev-dependencies]
-resvg = "0.45"
+resvg = "0.51"
 
 [profile.release]
 lto = "thin"

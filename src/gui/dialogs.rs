@@ -125,7 +125,7 @@ impl ExportUi {
                         });
                     }
                     ui.add_space(8.0);
-                    egui::Grid::new("export-form").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
+                    egui::Grid::new("export-form").num_columns(2).spacing([12.0, 8.0]).striped(false).show(ui, |ui| {
                         ui.label("Case / reference");
                         ui.add(egui::TextEdit::singleline(&mut self.case).hint_text("e.g. 2026-041").desired_width(440.0));
                         ui.end_row();
