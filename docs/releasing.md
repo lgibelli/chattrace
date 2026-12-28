@@ -3,7 +3,8 @@
 Releases are built by [GitHub Actions](../.github/workflows/release.yml) on GitHub's runners.
 
 1. Update `version` in `Cargo.toml` (then `cargo build` to update `Cargo.lock`) and add an entry
-   to `CHANGELOG.md`. Commit and push to `main`.
+   to `CHANGELOG.md`. Run `python3 scripts/gen_notices.py`: the app links to the third-party
+   notices on `main`, so they should be this release's. Commit and push to `main`.
 2. Push a branch named `release/<version>`, e.g. `git push origin HEAD:release/0.2.0`, or run the
    *Release* workflow manually.
 3. The workflow creates a **draft** release `v<version>` and attaches:
@@ -36,7 +37,8 @@ updates.
 `scripts/release.sh` builds the same files locally into `dist/`: the macOS app via
 `scripts/build-macos.sh` (signed and notarized if `scripts/release.env` is filled in), and
 Windows via `cargo xwin`. It uploads nothing. Icons are regenerated with `scripts/make_icons.sh`,
-and the third-party notices with `python3 scripts/gen_notices.py`.
+and the third-party notices by every release build (`scripts/gen_notices.py`), so between
+releases the committed copy can be a few dependency updates behind.
 
 ## Sentry project settings
 
