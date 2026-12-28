@@ -48,7 +48,7 @@ zip = { version = "9.6.0", default-features = false, features = ["deflate"] }
 libc = "0.2"
 
 [dev-dependencies]
-resvg = "0.45"
+resvg = "0.51"
 
 [profile.release]
 lto = "thin"
