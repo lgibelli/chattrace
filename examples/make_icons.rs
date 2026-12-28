@@ -7,7 +7,9 @@ use std::path::Path;
 
 fn render(svg: &Path, size: u32) -> Vec<u8> {
     let data = std::fs::read(svg).expect("read svg");
-    let tree = resvg::usvg::Tree::from_data(&data, &resvg::usvg::Options::default()).expect("parse svg");
+    let tree =
+        resvg::usvg::Tree::from_data(&data, &resvg::usvg::Options::default(), &resvg::usvg::Resolvers::default())
+            .expect("parse svg");
     let mut pm = resvg::tiny_skia::Pixmap::new(size, size).unwrap();
     let s = size as f32 / tree.size().width();
     resvg::render(&tree, resvg::tiny_skia::Transform::from_scale(s, s), &mut pm.as_mut());

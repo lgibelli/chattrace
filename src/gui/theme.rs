@@ -58,7 +58,7 @@ pub fn install(ctx: &egui::Context) {
     v.menu_corner_radius = CornerRadius::same(10);
     v.extreme_bg_color = Color32::from_rgb(0x0b, 0x13, 0x21);
     v.faint_bg_color = Color32::from_rgb(0x12, 0x1d, 0x2f);
-    v.code_bg_color = Color32::from_rgb(0x0b, 0x13, 0x21);
+    v.code.bg_color = Color32::from_rgb(0x0b, 0x13, 0x21);
     v.hyperlink_color = ACCENT;
     v.warn_fg_color = AMBER;
     v.error_fg_color = RED;

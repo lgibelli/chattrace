@@ -14,6 +14,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+      # Released together, and only build together. New 0.x versions of them come
+      # here, and wait for a review.
+      egui:
+        patterns: [eframe, "egui*"]
   # These wait for a review.
   - package-ecosystem: github-actions
     directory: /
